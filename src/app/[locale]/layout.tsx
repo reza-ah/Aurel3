@@ -88,14 +88,7 @@ export async function generateMetadata({
             apple: "/icon.ico",
         },
 
-        // ✅ فقط hreflang — بدون canonical (مهم‌ترین تغییر!)
-        alternates: {
-            languages: {
-                fa: `${baseUrl}/fa`,
-                en: `${baseUrl}/en`,
-                "x-default": `${baseUrl}/en`,
-            },
-        },
+
 
         openGraph: {
             siteName: isFa ? "استودیو طراحی جواهرات آرل" : "Aurel Jewelry Design Studio",

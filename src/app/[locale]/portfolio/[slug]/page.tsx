@@ -6,6 +6,7 @@ import PortfolioGallery from "@/features/portfolio/components/portfolio-gallery"
 import { getPortfolioItems } from "@/lib/sanity";
 import BreadcrumbSchema from "@/components/seo/breadcrumb-schema";
 import type { Metadata } from "next";
+import { languageAlternates } from "@/lib/seo/hreflang";
 
 type PortfolioItem = {
     _id: string;

@@ -7,6 +7,7 @@ import Image from "next/image";
 import PortfolioSection from "@/features/portfolio/components/portfolio-section";
 import OrganizationSchema from "@/components/seo/organization-schema";
 import type { Metadata } from "next";
+import { languageAlternates } from "@/lib/seo/hreflang";
 
 const BASE_URL = "https://www.aureldesign.ir";
 
@@ -71,11 +72,7 @@ export async function generateMetadata({
             metadataBase: new URL(BASE_URL),
             alternates: {
                 canonical: currentUrl,
-                languages: {
-                    fa: `${BASE_URL}/fa`,
-                    en: `${BASE_URL}/en`,
-                    "x-default": `${BASE_URL}/en`,
-                },
+                languages: languageAlternates(""),
             },
             openGraph: {
                 title: "طراحی جواهرات | استودیو طراحی آرل",
@@ -165,11 +162,7 @@ export async function generateMetadata({
         metadataBase: new URL(BASE_URL),
         alternates: {
             canonical: currentUrl,
-            languages: {
-                fa: `${BASE_URL}/fa`,
-                en: `${BASE_URL}/en`,
-                "x-default": `${BASE_URL}/en`,
-            },
+            languages: languageAlternates(""),
         },
         openGraph: {
             title: "Jewelry Design | Aurel Design Studio",

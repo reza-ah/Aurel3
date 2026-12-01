@@ -1,6 +1,6 @@
 // src/app/[locale]/portfolio/page.tsx
 import type { Metadata } from "next";
-
+import { languageAlternates } from "@/lib/seo/hreflang";
 export const dynamic = 'force-dynamic';
 import { getPortfolioItems } from "@/lib/sanity";
 
@@ -26,11 +26,7 @@ export async function generateMetadata({
             : "Aurel jewelry design portfolio. CAD models, 3D printed and cast jewelry pieces",
         alternates: {
             canonical: currentUrl,
-            languages: {
-                fa: `${BASE_URL}/fa/portfolio`,
-                en: `${BASE_URL}/en/portfolio`,
-                "x-default": `${BASE_URL}/en/portfolio`,
-            },
+            languages: languageAlternates("/مسیر-صفحه"),
         },
         openGraph: {
             title: isFa ? "نمونه‌کارها | استودیو آرل" : "Portfolio | Aurel Design Studio",
