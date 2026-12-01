@@ -1,16 +1,27 @@
-# robots.txt for Aurel Design
-# https://www.aureldesign.ir
-
+# ==========================================
+# 1. Content Signals (استاندارد جدید کنترل هوش مصنوعی)
+# ==========================================
+# اجازه ایندکس برای جستجو (search=yes)
+# عدم اجازه استفاده از محتوا برای آموزش مدل‌های هوش مصنوعی (ai-train=no)
+# اجازه استفاده مرجع در پاسخ‌های هوش مصنوعی (use=reference)
 User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
 
-# مسیرهای حساس - اجازه نده
+# ==========================================
+# 2. قوانین عمومی برای همه ربات‌ها
+# ==========================================
+User-agent: *
+# مسیرهای حساس و سیستمی - مسدود باشند
 Disallow: /atelier-dashboard/
 Disallow: /api/
 Disallow: /_next/
 Disallow: /*?
 
-# ✅ اجازهٔ صریح به کراولرهای هوش مصنوعی
+# ==========================================
+# 3. اجازه صریح به ربات‌های مفید هوش مصنوعی و جستجو
+# (این بخش هرگونه مسدودسازی پیش‌فرض قبلی را لغو می‌کند)
+# ==========================================
 User-agent: GPTBot
 Allow: /
 
@@ -35,5 +46,28 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-# Sitemap - هم‌خوان با sitemap.ts
+# ==========================================
+# 4. مسدودسازی ربات‌های مخرب، اسپمر یا بی‌استفاده
+# ==========================================
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: AwarioSmartBot
+Disallow: /
+
+User-agent: AwarioRssBot
+Disallow: /
+
+User-agent: magpie-crawler
+Disallow: /
+
+# ==========================================
+# 5. نقشه سایت
+# ==========================================
 Sitemap: https://www.aureldesign.ir/sitemap.xml
