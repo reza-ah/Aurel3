@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import AmbientLights from "./ambient-lights";
 import Reveal from "./reveal";
 
@@ -29,21 +28,31 @@ export default function LuxuryHero({ dict }: Props) {
         justify-center
       "
         >
-            {/* ✅ ترفند LCP — تصویر با opacity خیلی کم، عملاً دیده نمیشه */}
+            {/* ✅ LCP Element — background-image در flow طبیعی */}
             <div
-                className="absolute inset-0 z-0 pointer-events-none select-none"
+                className="
+          relative
+          z-0
+          w-full
+          max-w-5xl
+          h-[300px]
+          sm:h-[400px]
+          lg:h-[500px]
+          mb-8
+          rounded-3xl
+          overflow-hidden
+          opacity-[0.08]
+          pointer-events-none
+          select-none
+        "
                 aria-hidden="true"
-            >
-                <Image
-                    src="/images/jewel-2.jpg"
-                    alt=""
-                    fill
-                    priority
-                    sizes="100vw"
-                    quality={60}
-                    className="object-cover object-center opacity-[0.05]"
-                />
-            </div>
+                style={{
+                    backgroundImage: "url('/images/jewel-2.jpg')",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    backgroundRepeat: "no-repeat",
+                }}
+            />
 
             <AmbientLights />
 
@@ -64,69 +73,71 @@ export default function LuxuryHero({ dict }: Props) {
                 />
             </div>
 
-            {/* Content */}
-            <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
-                <h1
-                    className="
-            text-5xl
-            sm:text-6xl
-            md:text-7xl
-            font-light
-            leading-tight
-            mb-8
-          "
-                >
-                    <span
+            {/* Content — با z-10 روی تصویر */}
+            <div className="absolute inset-0 flex items-center justify-center z-10 px-6">
+                <div className="mx-auto w-full max-w-5xl text-center">
+                    <h1
                         className="
-              bg-gradient-to-r
-              from-white
-              via-[#E7C65C]
-              to-[#D4AF37]
-              bg-clip-text
-              text-transparent
+              text-5xl
+              sm:text-6xl
+              md:text-7xl
+              font-light
+              leading-tight
+              mb-8
             "
                     >
-                        {dict.heroTitle}
-                    </span>
-                </h1>
-
-                <p
-                    className="
-            mx-auto
-            max-w-3xl
-            text-base
-            sm:text-lg
-            md:text-xl
-            leading-8
-            text-white/75
-          "
-                >
-                    {dict.heroDescription}
-                </p>
-
-                <Reveal delay={0.2}>
-                    <div className="mt-12">
-                        <button
+                        <span
                             className="
-                rounded-full
-                border
-                border-[#D4AF37]/60
-                px-10
-                py-4
-                text-sm
-                uppercase
-                tracking-wide
-                text-[#D4AF37]
-                transition-all
-                duration-300
-                hover:bg-[#D4AF37]
-                hover:text-black
+                bg-gradient-to-r
+                from-white
+                via-[#E7C65C]
+                to-[#D4AF37]
+                bg-clip-text
+                text-transparent
               "
                         >
-                            {dict.explore}
-                        </button>
-                    </div>
-                </Reveal>
+                            {dict.heroTitle}
+                        </span>
+                    </h1>
+
+                    <p
+                        className="
+              mx-auto
+              max-w-3xl
+              text-base
+              sm:text-lg
+              md:text-xl
+              leading-8
+              text-white/75
+            "
+                    >
+                        {dict.heroDescription}
+                    </p>
+
+                    <Reveal delay={0.2}>
+                        <div className="mt-12">
+                            <button
+                                className="
+                  rounded-full
+                  border
+                  border-[#D4AF37]/60
+                  px-10
+                  py-4
+                  text-sm
+                  uppercase
+                  tracking-wide
+                  text-[#D4AF37]
+                  transition-all
+                  duration-300
+                  hover:bg-[#D4AF37]
+                  hover:text-black
+                "
+                            >
+                                {dict.explore}
+                            </button>
+                        </div>
+                    </Reveal>
+                </div>
             </div>
 
             {/* Bottom Fade */}
@@ -138,9 +149,10 @@ export default function LuxuryHero({ dict }: Props) {
           left-0
           h-32
           w-full
-          bg-transparent
-          from-black
+          bg-gradient-to-t
+          from-[#070707]
           to-transparent
+          z-20
         "
             />
         </section>

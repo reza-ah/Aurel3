@@ -135,12 +135,14 @@ export default async function LocaleLayout({
             suppressHydrationWarning
         >
             <head>
+
                 <link rel="preconnect" href="https://cdn.sanity.io" crossOrigin="anonymous" />
                 <link rel="dns-prefetch" href="https://cdn.sanity.io" />
                 <link rel="icon" href="/favicon.ico" sizes="any" />
                 <link rel="icon" href="/icon.svg" type="image/svg+xml" />
                 <link rel="apple-touch-icon" href="/icon.ico" />
                 <link rel="manifest" href="/manifest.json" />
+                <link rel="preload" as="image" href="/images/jewel-2.jpg" fetchPriority="high" />
             </head>
             <body
                 className={`

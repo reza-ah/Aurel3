@@ -6,7 +6,7 @@ import PortfolioGallery from "@/features/portfolio/components/portfolio-gallery"
 import { getPortfolioItems } from "@/lib/sanity";
 import BreadcrumbSchema from "@/components/seo/breadcrumb-schema";
 import type { Metadata } from "next";
-import { languageAlternates } from "@/lib/seo/hreflang";
+import { languageAlternates, xDefaultAlternate } from "@/lib/seo/hreflang";
 
 type PortfolioItem = {
     _id: string;
@@ -86,8 +86,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         alternates: {
             canonical: `https://www.aureldesign.ir${canonicalPath}`,
             languages: {
-                fa: `https://www.aureldesign.ir/fa/portfolio/${slug}`,
-                en: `https://www.aureldesign.ir/en/portfolio/${slug}`,
+                ...languageAlternates(`/portfolio/${slug}`),
+                "x-default": xDefaultAlternate(`/portfolio/${slug}`),
             },
         },
         openGraph: {

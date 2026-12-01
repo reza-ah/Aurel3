@@ -6,7 +6,7 @@ import DesignPhilosophy from "@/components/about/design-philosophy";
 import SignatureMetrics from "@/components/about/signature-metrics";
 import AboutCTA from "@/components/about/about-cta";
 import type { Metadata } from "next";
-import { languageAlternates } from "@/lib/seo/hreflang";
+import { languageAlternates, xDefaultAlternate } from "@/lib/seo/hreflang";
 
 const BASE_URL = "https://www.aureldesign.ir";
 
@@ -28,7 +28,10 @@ export async function generateMetadata({
             : "Aurel studio brings years of experience in luxury jewelry design and manufacturing, serving jewelry brands and workshops worldwide",
         alternates: {
             canonical: currentUrl,
-            languages: languageAlternates("/مسیر-صفحه"),
+            languages: {
+                ...languageAlternates("/about"),
+                "x-default": xDefaultAlternate("/about"),
+            },
         },
         openGraph: {
             title: isFa ? "درباره ما | استودیو آرل" : "About Us | Aurel Design Studio",

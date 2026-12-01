@@ -5,6 +5,7 @@ import Image from "next/image";
 import ShareButtons from "@/components/share-buttons";
 import { notFound } from "next/navigation";
 
+
 type Params = {
     locale: string;
     slug: string;
@@ -71,8 +72,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description,
         ...(hasOwnContent ? {} : { robots: { index: false, follow: true } }),
         alternates: {
-            canonical,
-            languages,
+            canonical: canonical,        // ✅ استفاده از canonical هوشمند
+            languages: languages,        // ✅ استفاده از languages شرطی (شامل x-default)
         },
         openGraph: {
             title,
