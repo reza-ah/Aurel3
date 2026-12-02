@@ -67,8 +67,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const category = (isFa ? project.category_fa : project.category_en) || "";
 
     let description = fullDesc;
-
-    // ✅ اگر description خالی یا خیلی کوتاه بود
     if (!fullDesc || fullDesc.trim() === "" || fullDesc.length < 100) {
         description = isFa
             ? `${title} - ${category} طراحی شده توسط استودیو آرل. برای سفارش طرح مشابه یا مشاوره رایگان تماس بگیرید.`

@@ -79,8 +79,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ? title.slice(0, maxTitleLength).trim() + "..."
         : title;
 
+    // ✅ کوتاه‌سازی عنوان برای SEO (حداکثر 60 کاراکتر)
+    const seoTitle = title.length > maxTitleLength
+        ? title.slice(0, maxTitleLength).trim() + "..."
+        : title;
+
     return {
-        title: shortTitle,  // ← حالا صریح نوشته شده
+        title: seoTitle,
         description,
         ...(hasOwnContent ? {} : { robots: { index: false, follow: true } }),
         alternates: {

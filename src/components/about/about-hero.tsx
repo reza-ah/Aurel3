@@ -42,35 +42,33 @@ export default function AboutHero({ locale }: Props) {
                             {content.label}
                         </p>
 
-                        <div>
-                            <h1
-                                className={`
-            persian-smooth
-            space-y-10
-            text-6xl font-light leading-[0.9]
-            tracking-tight
-            text-white
-            sm:text-7xl
-            md:text-8xl
-            xl:text-[9rem]
-        `}
-                            >
-                                {content.title.map((line, index) => (
-                                    <span
-                                        key={index}
-                                        className={`
-                    block
-                    ${index === content.title.length - 1
-                                                ? "bg-gradient-to-r from-[#D4AF37] via-[#FFE8A3] to-white bg-clip-text text-transparent"
-                                                : ""
-                                            }
-                `}
-                                    >
-                                        {line}
-                                    </span>
-                                ))}
-                            </h1>
-                        </div>
+                        {/* ✅ یک H1 واحد با چند span */}
+                        <h1
+                            className={`
+                                persian-smooth
+                                text-6xl font-light leading-[0.9]
+                                tracking-tight
+                                text-white
+                                sm:text-7xl
+                                md:text-8xl
+                                xl:text-[9rem]
+                            `}
+                        >
+                            {content.title.map((line, index) => (
+                                <span
+                                    key={index}
+                                    className={`
+                                        block
+                                        ${index === content.title.length - 1
+                                            ? "bg-gradient-to-r from-[#D4AF37] via-[#FFE8A3] to-white bg-clip-text text-transparent"
+                                            : ""
+                                        }
+                                    `}
+                                >
+                                    {line}
+                                </span>
+                            ))}
+                        </h1>
 
                         <p className="mt-10 max-w-xl text-base leading-8 text-white/85 sm:text-lg">
                             {content.description}
@@ -79,7 +77,7 @@ export default function AboutHero({ locale }: Props) {
                         <div className="mt-12 flex flex-wrap gap-5">
                             <Link
                                 href={content.ctaLink}
-                                className="inline-flex items-center rounded-full border border-[#D4AF37]/40 px-8 py-4 text-sm uppercase tracking-[0.2em] text-[#D4AF37] transition-all duration-300 hover:bg-[#D4AF37] hover:text-black hover:shadow-[0_0_30px_rgba(212,175,55,0.35)]"
+                                className="group relative inline-flex items-center overflow-hidden rounded-full border border-[#D4AF37]/40 px-8 py-4 text-sm uppercase tracking-[0.2em] text-[#D4AF37] transition-all duration-300 hover:bg-[#D4AF37] hover:text-black hover:shadow-[0_0_30px_rgba(212,175,55,0.35)]"
                             >
                                 <span className="relative z-10">
                                     {content.cta}
@@ -90,11 +88,10 @@ export default function AboutHero({ locale }: Props) {
                     </div>
                 </Reveal>
 
-                {/* RIGHT VISUAL - کارت شفاف */}
+                {/* RIGHT VISUAL */}
                 <Reveal delay={0.2}>
                     <div className="relative flex justify-center lg:justify-end">
                         <div className="group relative overflow-hidden rounded-[40px] border border-white/20 shadow-5xl">
-
                             <Image
                                 src="/images/jewel-hero.jpg"
                                 alt="Luxury jewelry CAD design showcase - Custom gold and diamond pieces by Aurel Studio"

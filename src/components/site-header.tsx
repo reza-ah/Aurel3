@@ -48,8 +48,8 @@ export default function SiteHeader({ dict }: Props) { // <-- locale رو برد�
 
     return (
         <motion.header
-            initial={{ y: -80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
+            initial={{ y: -80 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.7 }}
             className={`fixed top-0 left-0 z-50 w-full transition-all duration-500 ${scrolled ? "border-b border-white/10 bg-black/75 backdrop-blur-xl" : "bg-transparent"
                 }`}

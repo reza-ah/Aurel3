@@ -1,10 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-// ✅ اصلاح: حذف client و استفاده از تابع آماده sanity.ts
 import { getFeaturedPortfolioItems, getOptimizedImage } from "@/lib/sanity";
 
 export default async function PortfolioSection({ locale }: { locale: string }) {
-    const items = await getFeaturedPortfolioItems(); // ✅ استفاده از تابع sanity.ts که freshClient دارد
+    const items = await getFeaturedPortfolioItems();
     const isFa = locale === "fa";
 
     const validItems = (items || []).filter((item: any) => {
@@ -33,7 +32,7 @@ export default async function PortfolioSection({ locale }: { locale: string }) {
                 </div>
 
                 <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    {validItems.map((item: any) => {
+                    {validItems.map((item: any, index: number) => {
                         const imageUrl = getOptimizedImage(item.cover_image, {
                             width: 800,
                             quality: 50,
@@ -42,6 +41,9 @@ export default async function PortfolioSection({ locale }: { locale: string }) {
 
                         const title = isFa ? item.title_fa : item.title_en;
                         const category = isFa ? item.category_fa : item.category_en;
+
+                        // ✅ اولین تصویر باید priority باشد برای LCP
+                        const isFirst = index === 0;
 
                         return (
                             <Link
@@ -56,7 +58,9 @@ export default async function PortfolioSection({ locale }: { locale: string }) {
                                         fill
                                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                         quality={50}
-                                        loading="lazy"
+                                        priority={isFirst}
+                                        fetchPriority={isFirst ? "high" : "auto"}
+                                        loading={isFirst ? "eager" : "lazy"}
                                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                                     />
                                 </div>
