@@ -7,6 +7,7 @@ import SignatureMetrics from "@/components/about/signature-metrics";
 import AboutCTA from "@/components/about/about-cta";
 import type { Metadata } from "next";
 import { languageAlternates, xDefaultAlternate } from "@/lib/seo/hreflang";
+import { getDefaultOgImage } from "@/lib/seo/og-image";
 
 const BASE_URL = "https://www.aureldesign.ir";
 
@@ -39,8 +40,9 @@ export async function generateMetadata({
                 ? "استودیو طراحی جواهرات آرل با سال‌ها تجربه در طراحی و ساخت جواهرات لوکس"
                 : "Aurel studio brings years of experience in luxury jewelry design and manufacturing",
             url: currentUrl,
-            siteName: "Aurel Jewelry Design Studio", // ✅ اضافه شد
+            siteName: "Aurel Jewelry Design Studio",
             type: "website",
+            images: [getDefaultOgImage()],
         },
     };
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import FAQSchema from "@/components/seo/faq-schema";
 import { client } from "@/lib/sanity";
 import type { Metadata } from "next";
+import { getDefaultOgImage } from "@/lib/seo/og-image";
 
 const BASE_URL = "https://www.aureldesign.ir";
 
@@ -35,11 +36,12 @@ export async function generateMetadata({
         openGraph: {
             title: isFa ? "سوالات متداول | استودیو آرل" : "FAQ | Aurel Design Studio",
             description: isFa
-                ? "پاسخ به سوالات متداول درباره خدمات طراحی جواهرات"
-                : "Answers to frequently asked questions about jewelry design services",
+                ? "پاسخ به سوالات متداول درباره خدمات طراحی جواهرات آرل: زمان تحویل، فرآیند سفارش، قیمت‌گذاری و استانداردهای تولید."
+                : "Answers to frequently asked questions about Aurel's jewelry design services: delivery time, ordering process, pricing and production standards.",
             url: currentUrl,
             siteName: "Aurel Jewelry Design Studio", // ✅ اضافه شد
             type: "website",
+            images: [getDefaultOgImage()],
         },
     };
 }

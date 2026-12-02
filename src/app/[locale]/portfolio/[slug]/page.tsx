@@ -63,7 +63,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const isFa = locale === "fa";
 
     const title = (isFa ? project.title_fa : project.title_en) || "";
-    const description = (isFa ? project.description_fa : project.description_en) || "";
+    const fullDesc = (isFa ? project.description_fa : project.description_en) || "";
+    let description = fullDesc;
+    if (fullDesc.length > 155) {
+        const cut = fullDesc.slice(0, 155);
+        const lastSpace = cut.lastIndexOf(" ");
+        description = (lastSpace > 100 ? cut.slice(0, lastSpace) : cut) + "…";
+    }
     const category = (isFa ? project.category_fa : project.category_en) || "";
 
     // ✅ اگر اسکیما Sanity فقط یک slug دارد، برای هر دو زبان همان slug استفاده می‌شود

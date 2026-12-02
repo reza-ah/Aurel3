@@ -3,6 +3,7 @@ import Image from "next/image";
 import Reveal from "@/components/reveal";
 import { getJournalPosts, getOptimizedImage } from "@/lib/sanity";
 import type { Metadata } from "next";
+import { getDefaultOgImage } from "@/lib/seo/og-image";
 
 const BASE_URL = "https://www.aureldesign.ir";
 
@@ -33,11 +34,12 @@ export async function generateMetadata({
         openGraph: {
             title: isFa ? "مقالات و مجله | استودیو آرل" : "Journal | Aurel Design Studio",
             description: isFa
-                ? "مقالات تخصصی درباره طراحی جواهرات"
-                : "Insights into jewelry craftsmanship and design",
+                ? "مقالات تخصصی استودیو آرل درباره طراحی جواهرات، راهنمای سایز، معرفی نرم‌افزارهای CAD و نکات حرفه‌ای صنعت طلا و جواهر."
+                : "Expert articles on jewelry design, size guides, CAD software reviews and professional tips from Aurel Jewelry Design Studio.",
             url: currentUrl,
             siteName: "Aurel Jewelry Design Studio",
             type: "website",
+            images: [getDefaultOgImage()],
         },
     };
 }

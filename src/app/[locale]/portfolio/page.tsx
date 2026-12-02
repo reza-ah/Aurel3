@@ -5,6 +5,7 @@ export const dynamic = 'force-dynamic';
 import { getPortfolioItems } from "@/lib/sanity";
 
 import PortfolioGrid from "@/features/portfolio/components/portfolio-grid";
+import { getDefaultOgImage } from "@/lib/seo/og-image";
 
 const BASE_URL = "https://www.aureldesign.ir";
 
@@ -22,8 +23,8 @@ export async function generateMetadata({
             ? "نمونه‌کارها | استودیو طراحی جواهرات آرل"
             : "Portfolio | Aurel Jewelry Design Studio",
         description: isFa
-            ? "نمونه‌کارهای طراحی و ساخت جواهرات آرل. مدل‌های سه‌بعدی طلا و جواهر دست‌ساز"
-            : "Aurel jewelry design portfolio. CAD models, 3D printed and cast jewelry pieces",
+            ? "نمونه‌کارهای طراحی و ساخت جواهرات آرل. مشاهده مدل‌های سه‌بعدی طلا، انگشتر، گردنبند و گوشواره با قابلیت سفارش اختصاصی و مشاوره رایگان."
+            : "Explore Aurel's jewelry design portfolio. Browse 3D CAD models of rings, necklaces, earrings and custom pieces. Request a free consultation today.",
         alternates: {
             canonical: currentUrl,
             languages: {
@@ -39,6 +40,7 @@ export async function generateMetadata({
             url: currentUrl,
             siteName: "Aurel Jewelry Design Studio",
             type: "website",
+            images: [getDefaultOgImage()],
         },
     };
 }
@@ -88,62 +90,86 @@ export default async function PortfolioPage({
         await getPortfolioItems();
 
     return (
-
-        <main className="
-            min-h-screen
-            bg-transparent
-            text-white
-        ">
-
-            <section className="
-                max-w-7xl
-                mx-auto
-                px-6
-                py-24
+        <>
+            <main className="
+                min-h-screen
+                bg-transparent
+                text-white
             ">
 
-                {/* HEADER */}
+                <section className="
+                    max-w-7xl
+                    mx-auto
+                    px-6
+                    py-24
+                ">
 
-                <div className="mb-20">
+                    {/* HEADER */}
 
-                    {/* ✅ اصلاح شد: text-zinc-400 → text-[#a3a3a3] و text-sm → text-base */}
-                    <p className="
-                        text-[#a3a3a3]
-                        uppercase
-                        tracking-[0.35em]
-                        text-base
-                        mb-4
-                    ">
-                        {isFa
-                            ? "نمونه‌کارها"
-                            : "Portfolio"}
-                    </p>
+                    <div className="mb-20">
 
-                    <h1 className="
-                        text-5xl
-                        md:text-7xl
-                        font-light
-                        leading-tight
-                        text-white
-                    ">
-                        {isFa
-                            ? "مجموعه پروژه‌ها"
-                            : "Selected Projects"}
-                    </h1>
+                        {/* ✅ اصلاح شد: text-zinc-400 → text-[#a3a3a3] و text-sm → text-base */}
+                        <p className="
+                            text-[#a3a3a3]
+                            uppercase
+                            tracking-[0.35em]
+                            text-base
+                            mb-4
+                        ">
+                            {isFa
+                                ? "نمونه‌کارها"
+                                : "Portfolio"}
+                        </p>
 
-                </div>
+                        <h1 className="
+                            text-5xl
+                            md:text-7xl
+                            font-light
+                            leading-tight
+                            text-white
+                        ">
+                            {isFa
+                                ? "مجموعه پروژه‌ها"
+                                : "Selected Projects"}
+                        </h1>
 
-                {/* FILTERABLE GRID */}
+                    </div>
 
-                <PortfolioGrid
-                    locale={locale}
-                    items={portfolioItems}
-                />
+                    {/* FILTERABLE GRID */}
 
-            </section>
+                    <PortfolioGrid
+                        locale={locale}
+                        items={portfolioItems}
+                    />
 
-        </main>
+                </section>
 
+                <ItemListSchema items={portfolioItems} locale={locale} />
+            </main>
+        </>
     );
 
+}
+
+function ItemListSchema({ items, locale }: { items: any[]; locale: string }) {
+    const isFa = locale === "fa";
+    const itemList = items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: isFa ? item.title_fa : item.title_en,
+        url: `https://www.aureldesign.ir/${locale}/portfolio/${item.slug?.current || item._id}`,
+    }));
+
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        itemListElement: itemList,
+    };
+
+    return (
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+    );
 }

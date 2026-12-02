@@ -2,7 +2,7 @@ import { ContactHero } from "@/features/contact/components/contact-hero";
 import { ContactSection } from "@/features/contact/components/contact-section";
 import { ContactTabs } from "@/features/contact/components/contact-tabs";
 import type { Metadata } from "next";
-
+import { getDefaultOgImage } from "@/lib/seo/og-image";
 const BASE_URL = "https://www.aureldesign.ir";
 
 export async function generateMetadata({
@@ -32,11 +32,12 @@ export async function generateMetadata({
         openGraph: {
             title: isFa ? "سفارش طراحی جواهر | استودیو Aurel" : "Custom Jewelry Order | Aurel Design Studio",
             description: isFa
-                ? "سفارش طراحی و ساخت جواهر اختصاصی با کیفیت حرفه‌ای"
-                : "Order custom jewelry design and manufacturing with professional quality",
+                ? "سفارش طراحی و ساخت جواهر اختصاصی از استودیو آرل. طراحی سه‌بعدی، مدل‌سازی حرفه‌ای و ریخته‌گری طلا بابیش از ۱۵ سال تجربه."
+                : "Order custom jewelry design from Aurel Studio. Professional 3D modeling, CAD design and gold casting with 15+ years of expertise.",
             url: currentUrl,
             siteName: "Aurel Jewelry Design Studio", // ✅ اضافه شد
             type: "website",
+            images: [getDefaultOgImage()],
         },
     };
 }

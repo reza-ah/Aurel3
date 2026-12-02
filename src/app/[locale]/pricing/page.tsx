@@ -21,8 +21,8 @@ export async function generateMetadata({
         : "Services & Pricing | Aurel Jewelry Design Studio";
 
     const description = isFa
-        ? "مشاهده تعرفه خدمات طراحی جواهرات، مدل‌سازی سه‌بعدی، پرینت و ریخته‌گری حرفه‌ای"
-        : "Explore pricing for professional jewelry design, 3D modeling, printing, and casting services";
+        ? "تعرفه خدمات طراحی جواهرات استودیو آرل. قیمت طراحی سه‌بعدی، مدل‌سازی MatrixGold، پرینت رزینی و ریخته‌گری طلا با مشاوره رایگان."
+        : "Transparent pricing for jewelry design services. 3D CAD modeling, MatrixGold design, resin printing and gold casting. Get a free quote.";
 
     const ogImage = `${BASE_URL}/og-image.jpg`;
 

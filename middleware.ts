@@ -69,7 +69,7 @@ export async function middleware(request: NextRequest) {
 
     const url = request.nextUrl.clone();
     url.hostname = hostname.startsWith("www.") ? hostname : `www.${hostname}`;
-    url.pathname = `/${finalLocale}${pathname === "/" ? "" : pathname}`;
+    url.pathname = `/${finalLocale}`;
 
     const response = NextResponse.redirect(url, 301);
 

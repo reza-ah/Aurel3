@@ -42,27 +42,34 @@ export default function AboutHero({ locale }: Props) {
                             {content.label}
                         </p>
 
-                        <div className="space-y-10">
-                            {content.title.map((line, index) => (
-                                <h1
-                                    key={index}
-                                    className={`
-                                    persian-smooth
-                                    text-6xl font-light leading-[0.9]
-                                    tracking-tight
-                                    text-white
-                                    sm:text-7xl
-                                    md:text-8xl
-                                    xl:text-[9rem]
-                                    ${index === content.title.length - 1
-                                            ? "bg-gradient-to-r from-[#D4AF37] via-[#FFE8A3] to-white bg-clip-text text-transparent"
-                                            : ""
-                                        }
-                                `}
-                                >
-                                    {line}
-                                </h1>
-                            ))}
+                        <div>
+                            <h1
+                                className={`
+            persian-smooth
+            space-y-10
+            text-6xl font-light leading-[0.9]
+            tracking-tight
+            text-white
+            sm:text-7xl
+            md:text-8xl
+            xl:text-[9rem]
+        `}
+                            >
+                                {content.title.map((line, index) => (
+                                    <span
+                                        key={index}
+                                        className={`
+                    block
+                    ${index === content.title.length - 1
+                                                ? "bg-gradient-to-r from-[#D4AF37] via-[#FFE8A3] to-white bg-clip-text text-transparent"
+                                                : ""
+                                            }
+                `}
+                                    >
+                                        {line}
+                                    </span>
+                                ))}
+                            </h1>
                         </div>
 
                         <p className="mt-10 max-w-xl text-base leading-8 text-white/85 sm:text-lg">

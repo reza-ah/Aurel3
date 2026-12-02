@@ -41,9 +41,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ? (post.title_fa || post.title_en || "Untitled")
         : (post.title_en || post.title_fa || "Untitled");
 
-    const description = isFa
+    const fullDesc = isFa
         ? (post.excerpt_fa || post.excerpt_en || "")
         : (post.excerpt_en || post.excerpt_fa || "");
+    let description = fullDesc;
+    if (fullDesc.length > 155) {
+        const cut = fullDesc.slice(0, 155);
+        const lastSpace = cut.lastIndexOf(" ");
+        description = (lastSpace > 100 ? cut.slice(0, lastSpace) : cut) + "…";
+    }
 
     const image = getOptimizedImage(post.cover_image, { width: 1200, quality: 80, format: "webp" });
 
@@ -154,9 +160,11 @@ export default async function JournalArticlePage({ params }: Props) {
         ? (post.excerpt_fa || post.excerpt_en || "")
         : (post.excerpt_en || post.excerpt_fa || "");
 
-    const content = isFa
+    const content = (isFa
         ? (post.content_fa || post.content_en || "")
-        : (post.content_en || post.content_fa || "");
+        : (post.content_en || post.content_fa || "")
+    ).replace(/<h1(\s[^>]*)?>/gi, "<h2$1>").replace(/<\/h1>/gi, "</h2>");
+
 
     const imageUrl = getOptimizedImage(post.cover_image, { width: 1200, quality: 80, format: "webp" });
 
