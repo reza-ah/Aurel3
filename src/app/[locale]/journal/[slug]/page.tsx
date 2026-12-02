@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonical = hasOwnContent || !otherHasContent ? currentUrl : urlFor(otherLocale);
 
     // ✅ کوتاه‌سازی عنوان اگر بلند است
-    const maxTitleLength = 60;
+    const maxTitleLength = 70;
     const shortTitle = title.length > maxTitleLength
         ? title.slice(0, maxTitleLength).trim() + "..."
         : title;

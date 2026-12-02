@@ -45,6 +45,12 @@ export async function generateMetadata({
 
     return {
         metadataBase: new URL(baseUrl),
+        title: {
+            absolute: isFa
+                ? "استودیو طراحی جواهرات آرل | طراحی و ساخت جواهر"
+                : "Aurel Jewelry Design Studio | Custom Jewelry Design & Manufacturing",
+            template: isFa ? "%s | استودیو آرل" : "%s | Aurel Studio",
+        },
 
 
 
