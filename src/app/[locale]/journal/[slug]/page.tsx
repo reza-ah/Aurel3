@@ -73,8 +73,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // به نسخه‌ی کامل زبان دیگر اشاره می‌کند و noindex می‌شود.
     const canonical = hasOwnContent || !otherHasContent ? currentUrl : urlFor(otherLocale);
 
+    // ✅ کوتاه‌سازی عنوان اگر بلند است
+    const maxTitleLength = 60;
+    const shortTitle = title.length > maxTitleLength
+        ? title.slice(0, maxTitleLength).trim() + "..."
+        : title;
+
     return {
-        title,
+        title: shortTitle,  // ← حالا صریح نوشته شده
         description,
         ...(hasOwnContent ? {} : { robots: { index: false, follow: true } }),
         alternates: {

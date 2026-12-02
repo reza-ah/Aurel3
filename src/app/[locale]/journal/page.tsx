@@ -32,7 +32,7 @@ export async function generateMetadata({
             },
         },
         openGraph: {
-            title: isFa ? "مقالات و مجله | استودیو آرل" : "Journal | Aurel Design Studio",
+            title: isFa ? "مقالات و نوشته ها | استودیو آرل" : "Journal | Aurel Design Studio",
             description: isFa
                 ? "مقالات تخصصی استودیو آرل درباره طراحی جواهرات، راهنمای سایز، معرفی نرم‌افزارهای CAD و نکات حرفه‌ای صنعت طلا و جواهر."
                 : "Expert articles on jewelry design, size guides, CAD software reviews and professional tips from Aurel Jewelry Design Studio.",

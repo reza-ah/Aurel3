@@ -64,15 +64,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     const title = (isFa ? project.title_fa : project.title_en) || "";
     const fullDesc = (isFa ? project.description_fa : project.description_en) || "";
+    const category = (isFa ? project.category_fa : project.category_en) || "";
+
     let description = fullDesc;
-    if (fullDesc.length > 155) {
+
+    // ✅ اگر description خالی یا خیلی کوتاه بود
+    if (!fullDesc || fullDesc.trim() === "" || fullDesc.length < 100) {
+        description = isFa
+            ? `${title} - ${category} طراحی شده توسط استودیو آرل. برای سفارش طرح مشابه یا مشاوره رایگان تماس بگیرید.`
+            : `${title} - ${category} designed by Aurel Studio. Contact us for custom orders or a free consultation.`;
+    } else if (fullDesc.length > 155) {
         const cut = fullDesc.slice(0, 155);
         const lastSpace = cut.lastIndexOf(" ");
         description = (lastSpace > 100 ? cut.slice(0, lastSpace) : cut) + "…";
     }
-    const category = (isFa ? project.category_fa : project.category_en) || "";
-
-    // ✅ اگر اسکیما Sanity فقط یک slug دارد، برای هر دو زبان همان slug استفاده می‌شود
     const canonicalPath = `/${locale}/portfolio/${slug}`;
     const otherLocale = isFa ? "en" : "fa";
     const otherPath = `/${otherLocale}/portfolio/${slug}`;
@@ -136,7 +141,24 @@ function ProductSchema({
 }) {
     const isFa = locale === "fa";
     const title = isFa ? project.title_fa : project.title_en;
-    const description = isFa ? project.description_fa : project.description_en;
+    const fullDesc = (isFa ? project.description_fa : project.description_en) || "";
+
+    // ✅ Fallback اگر description خالی است
+    let description = fullDesc;
+    if (!fullDesc || fullDesc.trim() === "") {
+        const category = isFa ? project.category_fa : project.category_en;
+        const title = isFa ? project.title_fa : project.title_en;
+        description = isFa
+            ? `${title} - ${category} طراحی شده توسط استودیو آرل. برای سفارش طرح مشابه یا مشاوره رایگان تماس بگیرید.`
+            : `${title} - ${category} designed by Aurel Studio. Contact us for custom orders or a free consultation.`;
+    }
+
+    // ✅ کوتاه‌سازی اگر بلند است
+    if (description.length > 155) {
+        const cut = description.slice(0, 155);
+        const lastSpace = cut.lastIndexOf(" ");
+        description = (lastSpace > 100 ? cut.slice(0, lastSpace) : cut) + "…";
+    }
     const material = isFa ? project.material_fa : project.material_en;
 
     const jsonLd = {

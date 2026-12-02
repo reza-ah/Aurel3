@@ -46,12 +46,7 @@ export async function generateMetadata({
     return {
         metadataBase: new URL(baseUrl),
 
-        title: {
-            default: isFa
-                ? "استودیو طراحی جواهرات آرل | طراحی و ساخت جواهر"
-                : "Aurel Jewelry Design Studio | Custom Jewelry Design & Manufacturing",
-            template: isFa ? "%s | استودیو آرل" : "%s | Aurel Studio",
-        },
+
 
         description: isFa
             ? "استودیو آرل ارائه‌دهنده خدمات طراحی سه‌بعدی جواهرات، مدل‌سازی تخصصی، پرینت سه‌بعدی و ریخته‌گری حرفه‌ای در ایران"
