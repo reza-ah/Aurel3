@@ -104,14 +104,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             description: description,
             url: `https://www.aureldesign.ir${canonicalPath}`,
             siteName: isFa ? "استودیو طراحی جواهرات آرل" : "Aurel Jewelry Design Studio",
-            type: "article",
+            type: "website",
             locale: isFa ? "fa_IR" : "en_US",
             alternateLocale: isFa ? "en_US" : "fa_IR",
             images: [
                 {
                     url: imageUrl,
-                    width: 1200,
-                    height: 630,
                     alt: title,
                 },
             ],
@@ -125,8 +123,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
 }
 
-// ✅ JSON-LD Schema برای Product (جواهرات به‌عنوان محصول)
-function ProductSchema({
+// ✅ JSON-LD Schema برای CreativeWork (نمونه‌کار طراحی جواهر؛ بدون قیمت/Offer)
+function PortfolioSchema({
     project,
     locale,
     slug,
@@ -139,49 +137,33 @@ function ProductSchema({
 }) {
     const isFa = locale === "fa";
     const title = isFa ? project.title_fa : project.title_en;
+    const category = isFa ? project.category_fa : project.category_en;
     const fullDesc = (isFa ? project.description_fa : project.description_en) || "";
 
-    // ✅ Fallback اگر description خالی است
+    // ✅ Fallback اگر description خالی است (توضیح کامل؛ دیگر کوتاه نمی‌شود)
     let description = fullDesc;
     if (!fullDesc || fullDesc.trim() === "") {
-        const category = isFa ? project.category_fa : project.category_en;
-        const title = isFa ? project.title_fa : project.title_en;
         description = isFa
             ? `${title} - ${category} طراحی شده توسط استودیو آرل. برای سفارش طرح مشابه یا مشاوره رایگان تماس بگیرید.`
             : `${title} - ${category} designed by Aurel Studio. Contact us for custom orders or a free consultation.`;
-    }
-
-    // ✅ کوتاه‌سازی اگر بلند است
-    if (description.length > 155) {
-        const cut = description.slice(0, 155);
-        const lastSpace = cut.lastIndexOf(" ");
-        description = (lastSpace > 100 ? cut.slice(0, lastSpace) : cut) + "…";
     }
     const material = isFa ? project.material_fa : project.material_en;
 
     const jsonLd = {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "CreativeWork",
         name: title,
         description: description,
         image: imageUrl,
         url: `https://www.aureldesign.ir/${locale}/portfolio/${slug}`,
-        brand: {
-            "@type": "Brand",
-            name: "Aurel Design Studio",
-        },
-        manufacturer: {
+        inLanguage: isFa ? "fa-IR" : "en",
+        creator: {
             "@type": "Organization",
             name: "Aurel Design Studio",
+            url: "https://www.aureldesign.ir",
         },
         material: material || undefined,
-        category: isFa ? project.category_fa : project.category_en,
-        offers: {
-            "@type": "Offer",
-            availability: "https://schema.org/PreOrder",
-            priceCurrency: isFa ? "IRR" : "USD",
-            price: "0", // قیمت تماسی
-        },
+        genre: category || undefined,
     };
 
     return (
@@ -251,7 +233,7 @@ export default async function ProjectPage({ params }: Props) {
         <main className="min-h-screen bg-transparent text-white">
             {/* ✅ Schemaهای SEO */}
             <BreadcrumbSchema items={breadcrumbItems} />
-            <ProductSchema
+            <PortfolioSchema
                 project={project}
                 locale={locale}
                 slug={slug}

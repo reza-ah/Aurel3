@@ -27,8 +27,8 @@ export default function LocalBusinessSchema() {
         },
         "geo": {
             "@type": "GeoCoordinates",
-            "latitude": 35.67639440068573,
-            "longitude": 51.4127901957651
+            "latitude": 35.694517,
+            "longitude": 51.418968
         },
         "contactPoint": [
             {

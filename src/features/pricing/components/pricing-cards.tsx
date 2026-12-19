@@ -14,13 +14,18 @@ export default function PricingCards({ locale, categories, items }: Props) {
     const isFa = locale === "fa";
     const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
+    // ✅ فقط آیتم‌هایی که در زبان فعلی عنوان دارند (جلوگیری از کارت‌های خالی)
+    const localizedItems = items.filter((item: any) =>
+        (isFa ? item.title_fa : item.title_en)?.trim()
+    );
+
     const filteredItems = activeCategory
-        ? items.filter((item: any) => {
+        ? localizedItems.filter((item: any) => {
             const catId =
                 typeof item.category === "object" ? item.category?._id : item.category;
             return catId === activeCategory;
         })
-        : items;
+        : localizedItems;
 
     return (
         <div dir={isFa ? "rtl" : "ltr"}>
@@ -87,7 +92,7 @@ export default function PricingCards({ locale, categories, items }: Props) {
                                 {isFa ? item.description_fa : item.description_en}
                             </p>
 
-                            {(item.suitable_fa || item.suitable_en) && (
+                            {(isFa ? item.suitable_fa : item.suitable_en)?.trim() && (
                                 <p className="text-sm text-[#a3a3a3]">
                                     <span className="text-[#D4AF37]">
                                         {isFa ? "مناسب برای: " : "Suitable for: "}
@@ -97,14 +102,18 @@ export default function PricingCards({ locale, categories, items }: Props) {
                             )}
 
                             <div className="mt-auto flex items-end justify-between gap-4 pt-4 border-t border-white/10">
-                                <div>
-                                    <span className="block text-xs uppercase tracking-[0.3em] text-[#a3a3a3] mb-1">
-                                        {isFa ? "شروع قیمت" : "Starting from"}
-                                    </span>
-                                    <div className="text-xl font-extralight text-[#d4af37]">
-                                        {isFa ? item.price_fa : item.price_en}
+                                {(isFa ? item.price_fa : item.price_en)?.trim() ? (
+                                    <div>
+                                        <span className="block text-xs uppercase tracking-[0.3em] text-[#a3a3a3] mb-1">
+                                            {isFa ? "شروع قیمت" : "Starting from"}
+                                        </span>
+                                        <div className="text-xl font-extralight text-[#d4af37]">
+                                            {isFa ? item.price_fa : item.price_en}
+                                        </div>
                                     </div>
-                                </div>
+                                ) : (
+                                    <div />
+                                )}
 
                                 <Link
                                     href={`/${locale}/contact`}

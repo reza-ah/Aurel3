@@ -91,12 +91,12 @@ export default function AboutBrand({ locale }: Props) {
                                 <h2 className="persian-smooth text-3xl font-light leading-[1.45] text-white/0 whitespace-pre-line sm:text-5xl sm:leading-[1.55] md:text-6xl">
                                     {content.title}
                                 </h2>
-                                <h2
+                                <div
                                     aria-hidden="true"
                                     className="persian-smooth absolute inset-0 text-3xl font-light leading-[1.45] whitespace-pre-line bg-gradient-to-r from-white via-white to-[#D4AF37] bg-clip-text text-transparent pointer-events-none select-none overflow-visible sm:text-5xl sm:leading-[1.55] md:text-6xl"
                                 >
                                     {content.title}
-                                </h2>
+                                </div>
                             </div>
 
                             <p className="mt-6 text-sm leading-7 text-white/75 sm:mt-8 sm:text-base sm:leading-8 md:text-lg">

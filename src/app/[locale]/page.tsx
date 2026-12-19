@@ -115,7 +115,7 @@ export async function generateMetadata({
     }
 
     return {
-        title: "Jewelry Design | Custom Gold Design with MatrixGold | Aurel Studio",
+        title: "Jewelry CAD Design | Aurel Studio",
         description: "Aurel Jewelry Design Studio - Professional jewelry design, 3D modeling, 3D printing, and gold & jewelry casting services.",
         keywords: [
             // ✅ اصلی - بیشترین حجم جستجو

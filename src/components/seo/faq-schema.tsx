@@ -1,45 +1,32 @@
-type FAQItem = {
-    question_en?: string;
-    question_fa?: string;
-    answer_en?: string;
-    answer_fa?: string;
-};
+// src/components/seo/faq-schema.tsx  (REPLACE the whole file)
+//
+// Same props as your current component ({ items, locale }) and same behaviour
+// (only items with a question AND an answer in this language, nothing rendered
+// when there are none). The difference: it is built from the same helpers as
+// the accordion, so the schema text always matches what is on the page, links
+// carry the locale prefix and an absolute URL, and answers are clean HTML
+// (<p>, <ul>, <a>).
+
+import {
+    buildFaqJsonLd,
+    serializeJsonLd,
+    type FaqItem,
+} from "@/lib/faq-content";
 
 type Props = {
-    items: FAQItem[];
+    items: FaqItem[];
     locale: "en" | "fa";
 };
 
 export default function FAQSchema({ items, locale }: Props) {
-    const isFa = locale === "fa";
+    const schema = buildFaqJsonLd(items, locale);
 
-    // ✅ فقط سوالاتی که سوال و جواب دارند را اضافه کن
-    const validItems = items.filter((item) => {
-        const question = isFa ? item.question_fa : item.question_en;
-        const answer = isFa ? item.answer_fa : item.answer_en;
-        return question && answer;
-    });
-
-    // ✅ اگر هیچ سوالی نبود، Schema خالی برگردان
-    if (validItems.length === 0) return null;
-
-    const schema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": validItems.map((item) => ({
-            "@type": "Question",
-            "name": isFa ? item.question_fa : item.question_en,
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": isFa ? item.answer_fa : item.answer_en,
-            },
-        })),
-    };
+    if (schema.mainEntity.length === 0) return null;
 
     return (
         <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
         />
     );
 }
