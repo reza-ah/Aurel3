@@ -1,6 +1,7 @@
 import { ContactHero } from "@/features/contact/components/contact-hero";
 import { ContactSection } from "@/features/contact/components/contact-section";
 import { ContactTabs } from "@/features/contact/components/contact-tabs";
+import CadServiceSection from "@/features/contact/components/cad-service-section";
 import type { Metadata } from "next";
 import { getDefaultOgImage } from "@/lib/seo/og-image";
 const BASE_URL = "https://www.aureldesign.ir";
@@ -17,10 +18,10 @@ export async function generateMetadata({
     return {
         title: isFa
             ? "سفارش طراحی جواهر | استودیو Aurel"
-            : "Custom Jewelry Order | Aurel Design Studio",
+            : "Jewelry CAD Design Service | Aurel Design Studio",
         description: isFa
             ? "سفارش طراحی و ساخت جواهر اختصاصی. طراحی سه‌بعدی، مدل‌سازی و ریخته‌گری حرفه‌ای جواهرات"
-            : "Order custom jewelry design and manufacturing. Professional CAD design, 3D modeling and casting services",
+            : "Professional jewelry CAD design service for jewelers and brands: Rhino and MatrixGold 3D modeling, STL and 3DM files, renders, 4-7 day turnaround.",
         alternates: {
             canonical: currentUrl,
             languages: {
@@ -30,7 +31,7 @@ export async function generateMetadata({
             },
         },
         openGraph: {
-            title: isFa ? "سفارش طراحی جواهر | استودیو Aurel" : "Custom Jewelry Order | Aurel Design Studio",
+            title: isFa ? "سفارش طراحی جواهر | استودیو Aurel" : "Jewelry CAD Design Service | Aurel Design Studio",
             description: isFa
                 ? "سفارش طراحی و ساخت جواهر اختصاصی از استودیو آرل. طراحی سه‌بعدی، مدل‌سازی حرفه‌ای و ریخته‌گری طلا بابیش از ۱۵ سال تجربه."
                 : "Order custom jewelry design from Aurel Studio. Professional 3D modeling, CAD design and gold casting with 15+ years of expertise.",
@@ -55,6 +56,8 @@ export default async function ContactPage({
             className="min-h-screen bg-transparent text-[#F5F1E8]"
         >
             <ContactHero locale={locale} />
+
+            {locale === "en" && <CadServiceSection />}
 
             <div className="container-lux py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
