@@ -24,7 +24,7 @@ export async function GET() {
         return NextResponse.json(categories);
     } catch (error) {
         console.error("Pricing categories error:", error);
-        return NextResponse.json([], { status: 200 });
+        return NextResponse.json({ error: "Failed to load pricing categories" }, { status: 500 });
     }
 }
 

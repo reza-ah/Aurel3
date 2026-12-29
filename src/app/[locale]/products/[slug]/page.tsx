@@ -3,6 +3,14 @@ import SiteHeader from "@/components/site-header";
 import { getDictionary } from "@/lib/utils/get-dictionary";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+
+// Product pages are incomplete (no real price/description yet):
+// keep them reachable but out of search indexes until finished.
+export const metadata: Metadata = {
+    title: "Product | Aurel Jewelry Design Studio",
+    robots: { index: false, follow: false },
+};
 
 export default async function ProductPage({
     params,

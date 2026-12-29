@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { verifyAdminToken } from "@/lib/auth/verify-session";
+
+// Admin area must never be indexed (overrides the public layout robots).
+export const metadata: Metadata = {
+    title: "Atelier Dashboard",
+    robots: { index: false, follow: false },
+};
 
 
 

@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import AmbientLights from "./ambient-lights";
 import Reveal from "./reveal";
 
@@ -13,6 +15,9 @@ type Props = {
 };
 
 export default function LuxuryHero({ dict }: Props) {
+    const params = useParams();
+    const locale = (params.locale as string) || "en";
+    const isFa = locale === "fa";
     return (
         <section
             className="
@@ -110,8 +115,9 @@ export default function LuxuryHero({ dict }: Props) {
 
                 {/* CTA - انیمیشن عادی */}
                 <Reveal delay={0.2}>
-                    <div className="mt-12">
-                        <button
+                    <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+                        <Link
+                            href={`/${locale}/custom-order`}
                             className="
                                 rounded-full
                                 border
@@ -129,7 +135,27 @@ export default function LuxuryHero({ dict }: Props) {
                             "
                         >
                             {dict.explore}
-                        </button>
+                        </Link>
+                        <Link
+                            href={`/${locale}/pricing`}
+                            className="
+                                rounded-full
+                                border
+                                border-white/25
+                                px-10
+                                py-4
+                                text-sm
+                                uppercase
+                                tracking-wide
+                                text-white/85
+                                transition-all
+                                duration-300
+                                hover:border-[#D4AF37]/60
+                                hover:text-[#D4AF37]
+                            "
+                        >
+                            {isFa ? "مشاهده تعرفه‌ها" : "View Pricing"}
+                        </Link>
                     </div>
                 </Reveal>
             </div>

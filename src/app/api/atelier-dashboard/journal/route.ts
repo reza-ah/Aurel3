@@ -26,7 +26,7 @@ export async function GET() {
         return NextResponse.json(posts);
     } catch (error) {
         console.error("Journal error:", error);
-        return NextResponse.json([], { status: 200 });
+        return NextResponse.json({ error: "Failed to load journal posts" }, { status: 500 });
     }
 }
 

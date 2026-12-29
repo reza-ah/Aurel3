@@ -59,9 +59,9 @@ export default function SiteHeader({ dict }: Props) { // <-- locale رو برد�
                     AUREL
                 </Link>
 
-                <nav className="hidden items-center gap-8 md:flex">
+                <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
                     {navItems.map((item) => (
-                        <Link key={item.href} href={item.href} className="text-sm uppercase tracking-[0.22em] ttext-[#f5f5f5] hover:text-[#D4AF37]">
+                        <Link key={item.href} href={item.href} className="whitespace-nowrap text-sm uppercase tracking-[0.14em] text-[#f5f5f5] transition-colors hover:text-[#D4AF37] xl:tracking-[0.22em]">
                             {item.label}
                         </Link>
                     ))}
@@ -69,17 +69,17 @@ export default function SiteHeader({ dict }: Props) { // <-- locale رو برد�
 
                 <div className="flex items-center gap-5">
                     <LanguageSwitcher locale={locale} />
-                    <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden" aria-label="Toggle mobile menu">
+                    <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="lg:hidden" aria-label="Toggle mobile menu" aria-expanded={mobileMenuOpen} aria-controls="mobile-menu">
                         {mobileMenuOpen ? <HiX size={28} /> : <HiOutlineMenuAlt3 size={28} />}
                     </button>
                 </div>
             </div>
 
             {mobileMenuOpen && (
-                <div className="border-t border-white/10 bg-black/95 backdrop-blur-xl md:hidden">
+                <div id="mobile-menu" className="border-t border-white/10 bg-black/95 backdrop-blur-xl lg:hidden">
                     <div className="flex flex-col gap-6 px-6 py-8">
                         {navItems.map((item) => (
-                            <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)} className="text-base uppercase tracking-[0.18em] ttext-[#f5f5f5]">
+                            <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)} className="text-base uppercase tracking-[0.18em] text-[#f5f5f5]">
                                 {item.label}
                             </Link>
                         ))}

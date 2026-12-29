@@ -29,7 +29,7 @@ export async function GET() {
         return NextResponse.json(items);
     } catch (error) {
         console.error("Portfolio error:", error);
-        return NextResponse.json([], { status: 200 });
+        return NextResponse.json({ error: "Failed to load portfolio items" }, { status: 500 });
     }
 }
 

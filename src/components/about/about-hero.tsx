@@ -46,7 +46,7 @@ export default function AboutHero({ locale }: Props) {
                         <h1
                             className={`
                                 persian-smooth
-                                text-6xl font-light leading-[0.9]
+                                text-6xl font-light ${isFa ? "leading-[1.25] py-2" : "leading-[0.9]"}
                                 tracking-tight
                                 text-white
                                 sm:text-7xl

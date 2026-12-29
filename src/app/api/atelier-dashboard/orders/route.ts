@@ -45,7 +45,7 @@ export async function GET() {
         return NextResponse.json(orders);
     } catch (error) {
         console.error("Get orders error:", error);
-        return NextResponse.json([], { status: 200 });
+        return NextResponse.json({ error: "Failed to load orders" }, { status: 500 });
     }
 }
 

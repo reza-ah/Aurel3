@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
         return NextResponse.json(filtered);
     } catch (error) {
         console.error("FAQ error:", error);
-        return NextResponse.json([], { status: 200 });
+        return NextResponse.json({ error: "Failed to load FAQs" }, { status: 500 });
     }
 }
 

@@ -97,7 +97,7 @@ export default function CreativeProcess({ locale }: Props) {
                                 <div className={`w-[320px] h-[320px] rounded-full blur-[120px] transition-all duration-700 ${active === 1 ? "bg-[#D4AF37]/25" : active === 2 ? "bg-white/10" : active === 3 ? "bg-[#D4AF37]/20" : "bg-[#d4b06a]/30"}`} />
                             </div>
                             <div className="absolute inset-0 flex items-center justify-center">
-                                <span className="text-[180px] md:text-[240px] font-extralight tracking-tight text-white/[0.04] transition-all duration-700">0{active}</span>
+                                <span aria-hidden="true" className="text-[180px] md:text-[240px] font-extralight tracking-tight text-white/[0.04] transition-all duration-700">0{active}</span>
                             </div>
 
                             {/* ✅ ترجمه شده */}
@@ -108,7 +108,7 @@ export default function CreativeProcess({ locale }: Props) {
                                 {isFa ? "گردش تولید" : "Production Workflow"}
                             </div>
 
-                            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-10">
+                            <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center text-center px-10">
                                 <h3 className="text-4xl md:text-5xl font-extralight text-white mb-6">{isFa ? steps[active - 1].title_fa : steps[active - 1].title_en}</h3>
                                 <p className="text-white/55 max-w-md leading-relaxed text-lg">{isFa ? steps[active - 1].desc_fa : steps[active - 1].desc_en}</p>
                             </div>

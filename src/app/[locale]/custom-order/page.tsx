@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -5,6 +6,54 @@ import {
     FaPenNib, FaGem, FaMapMarkerAlt, FaAward, FaUsers,
     FaInstagram
 } from "react-icons/fa";
+
+const BASE_URL = "https://www.aureldesign.ir";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: "en" | "fa" }>;
+}): Promise<Metadata> {
+    const { locale } = await params;
+    const isFa = locale === "fa";
+    const currentUrl = `${BASE_URL}/${locale}/custom-order`;
+    const title = isFa
+        ? "سفارش اختصاصی جواهر | استودیو طراحی جواهرات آرل"
+        : "Custom Jewelry Order | Aurel Jewelry Design Studio";
+    const description = isFa
+        ? "سفارش اختصاصی جواهر در استودیو آرل: طراحی سه‌بعدی، تأیید طرح پیش از ساخت و ساخت سفارشی با طلای استاندارد و فاکتور رسمی."
+        : "Order custom jewelry from Aurel Design Studio: 3D design approval before manufacturing, bespoke CAD modeling and handcrafted production.";
+    const ogImage = `${BASE_URL}/og-image.jpg`;
+
+    return {
+        title,
+        description,
+        alternates: {
+            canonical: currentUrl,
+            languages: {
+                fa: `${BASE_URL}/fa/custom-order`,
+                en: `${BASE_URL}/en/custom-order`,
+                "x-default": `${BASE_URL}/en/custom-order`,
+            },
+        },
+        openGraph: {
+            title,
+            description,
+            url: currentUrl,
+            siteName: "Aurel Jewelry Design Studio",
+            locale: isFa ? "fa_IR" : "en_US",
+            alternateLocale: isFa ? "en_US" : "fa_IR",
+            type: "website",
+            images: [{ url: ogImage, width: 1200, height: 630, alt: title, type: "image/jpeg" }],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [ogImage],
+        },
+    };
+}
 
 export default async function CustomOrderPage({ params }: { params: Promise<{ locale: "en" | "fa" }> }) {
     const { locale } = await params;

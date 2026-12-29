@@ -17,37 +17,41 @@ export default function Reveal({
 }: RevealProps) {
     const ref = useRef<HTMLDivElement>(null);
 
-    // ✅ اصلاح: اگر disableAnimation است، isVisible از ابتدا true باشد
-    const [isVisible, setIsVisible] = useState(disableAnimation);
+    // ✅ محتوا به‌صورت پیش‌فرض مرئی است (SSR / بدون JS / خزنده‌ها).
+    // انیمیشن فقط بعد از mount و برای بخش‌های زیر fold فعال می‌شود.
+    const [isHidden, setIsHidden] = useState(false);
 
     useEffect(() => {
         if (disableAnimation) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const el = ref.current;
+        if (!el) return;
+
+        // اگر از همین حالا داخل یا نزدیک viewport است، مرئی بماند
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) return;
+
+        setIsHidden(true);
 
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    setIsVisible(true);
+                    setIsHidden(false);
                     observer.unobserve(entry.target);
                 }
             },
             {
-                threshold: 0.2,
-                rootMargin: "0px 0px -100px 0px",
+                // آستانه پایین تا بخش‌های بلند هم حتماً ظاهر شوند
+                threshold: 0.05,
+                rootMargin: "0px 0px -40px 0px",
             }
         );
 
-        if (ref.current) {
-            observer.observe(ref.current);
-        }
-
-        return () => {
-            if (ref.current) {
-                observer.unobserve(ref.current);
-            }
-        };
+        observer.observe(el);
+        return () => observer.disconnect();
     }, [disableAnimation]);
 
-    // ✅ اصلاح: اگر disableAnimation است، هیچ استایل مخفی اعمال نشود
     if (disableAnimation) {
         return (
             <div ref={ref} className={`overflow-visible pt-2 pb-2 ${className}`}>
@@ -61,8 +65,8 @@ export default function Reveal({
             ref={ref}
             className={`overflow-visible pt-2 pb-2 ${className}`}
             style={{
-                opacity: isVisible ? 1 : 0,
-                transform: isVisible ? "translateY(0)" : "translateY(24px)",
+                opacity: isHidden ? 0 : 1,
+                transform: isHidden ? "translateY(24px)" : "translateY(0)",
                 transition: `opacity 0.8s ease-out ${delay}s, transform 0.8s ease-out ${delay}s`,
             }}
         >

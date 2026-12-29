@@ -34,7 +34,7 @@ export async function GET() {
         return NextResponse.json(messages);
     } catch (error) {
         console.error("Contact messages error:", error);
-        return NextResponse.json([], { status: 200 });
+        return NextResponse.json({ error: "Failed to load contact messages" }, { status: 500 });
     }
 }
 

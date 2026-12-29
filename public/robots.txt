@@ -7,47 +7,66 @@
 User-agent: *
 Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
-
-# ==========================================
-# 2. قوانین عمومی برای همه ربات‌ها
-# ==========================================
-User-agent: *
 # مسیرهای حساس و سیستمی - مسدود باشند
-Disallow: /atelier-dashboard/
+# توجه: /_next/ نباید بسته شود؛ گوگل برای رندر صفحه به JS/CSS نیاز دارد.
+Disallow: /*/atelier-dashboard/
 Disallow: /api/
-Disallow: /_next/
-Disallow: /*?
 
 # ==========================================
-# 3. اجازه صریح به ربات‌های مفید هوش مصنوعی و جستجو
-# (این بخش هرگونه مسدودسازی پیش‌فرض قبلی را لغو می‌کند)
+# 2. ربات‌های هوش مصنوعی و جستجو: محتوای عمومی آزاد،
+#    اما مسیرهای حساس برای آن‌ها هم مسدود است
+#    (گروه اختصاصی، قوانین گروه * را دور می‌زند؛ پس تکرار لازم است)
 # ==========================================
 User-agent: GPTBot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
+Disallow: /*/atelier-dashboard/
+Disallow: /api/
 
 User-agent: ChatGPT-User
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
+Disallow: /*/atelier-dashboard/
+Disallow: /api/
 
 User-agent: ClaudeBot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
+Disallow: /*/atelier-dashboard/
+Disallow: /api/
 
 User-agent: anthropic-ai
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
+Disallow: /*/atelier-dashboard/
+Disallow: /api/
 
 User-agent: PerplexityBot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
+Disallow: /*/atelier-dashboard/
+Disallow: /api/
 
 User-agent: Google-Extended
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
+Disallow: /*/atelier-dashboard/
+Disallow: /api/
 
 User-agent: Amazonbot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
+Disallow: /*/atelier-dashboard/
+Disallow: /api/
 
 User-agent: CCBot
+Content-Signal: search=yes,ai-train=no,use=reference
 Allow: /
+Disallow: /*/atelier-dashboard/
+Disallow: /api/
 
 # ==========================================
-# 4. مسدودسازی ربات‌های مخرب، اسپمر یا بی‌استفاده
+# 3. مسدودسازی ربات‌های مخرب، اسپمر یا بی‌استفاده
 # ==========================================
 User-agent: Bytespider
 Disallow: /
@@ -68,6 +87,6 @@ User-agent: magpie-crawler
 Disallow: /
 
 # ==========================================
-# 5. نقشه سایت
+# 4. نقشه سایت
 # ==========================================
 Sitemap: https://www.aureldesign.ir/sitemap.xml

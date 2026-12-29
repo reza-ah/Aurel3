@@ -180,7 +180,7 @@ export function OrderForm({ locale, onSuccess }: Props) {
         <form
             onSubmit={handleSubmit(onSubmit)}
             autoComplete="on"
-            className="w-full max-w-4xl mx-auto flex flex-col gap-5 text-right"
+            className="w-full max-w-4xl mx-auto flex flex-col gap-5 text-start"
         >
             <div
                 className="absolute left-[-9999px] opacity-0 h-0 w-0 overflow-hidden"

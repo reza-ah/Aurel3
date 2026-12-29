@@ -19,6 +19,17 @@ export default function PricingCards({ locale, categories, items }: Props) {
         (isFa ? item.title_fa : item.title_en)?.trim()
     );
 
+    // ✅ فقط دسته‌هایی که در زبان فعلی عنوان دارند و حداقل یک آیتم محلی‌شده
+    const visibleCategories = categories.filter((category: any) => {
+        const title = isFa ? category.title_fa : category.title_en;
+        if (!title?.trim()) return false;
+        return localizedItems.some((item: any) => {
+            const catId =
+                typeof item.category === "object" ? item.category?._id : item.category;
+            return catId === category._id;
+        });
+    });
+
     const filteredItems = activeCategory
         ? localizedItems.filter((item: any) => {
             const catId =
@@ -41,7 +52,7 @@ export default function PricingCards({ locale, categories, items }: Props) {
                     {isFa ? "همه" : "All"}
                 </button>
 
-                {categories.map((category: any) => (
+                {visibleCategories.map((category: any) => (
                     <button
                         key={category._id}
                         onClick={() => setActiveCategory(category._id)}
@@ -91,6 +102,15 @@ export default function PricingCards({ locale, categories, items }: Props) {
                             <p className="text-base leading-7 text-[#e5e5e5]">
                                 {isFa ? item.description_fa : item.description_en}
                             </p>
+
+                            {(isFa ? item.delivery_time_fa : item.delivery_time_en)?.trim() && (
+                                <p className="text-sm text-[#a3a3a3]">
+                                    <span className="text-[#D4AF37]">
+                                        {isFa ? "زمان تحویل: " : "Delivery time: "}
+                                    </span>
+                                    {isFa ? item.delivery_time_fa : item.delivery_time_en}
+                                </p>
+                            )}
 
                             {(isFa ? item.suitable_fa : item.suitable_en)?.trim() && (
                                 <p className="text-sm text-[#a3a3a3]">

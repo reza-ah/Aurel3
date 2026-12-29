@@ -69,7 +69,7 @@ export async function GET() {
         return NextResponse.json({ categories, items });
     } catch (error) {
         console.error("Pricing error:", error);
-        return NextResponse.json({ categories: [], items: [] }, { status: 200 });
+        return NextResponse.json({ error: "Failed to load pricing" }, { status: 500 });
     }
 }
 

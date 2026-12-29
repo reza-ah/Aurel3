@@ -234,12 +234,7 @@ export default async function HomePage({
 
     return (
         <PageBase>
-            {/* ✅ اضافه شد: H1 مخفی برای SEO و Accessibility */}
-            <h1 className="sr-only">
-                {isFa
-                    ? "استودیو طراحی جواهرات آرل - طراحی، مدل‌سازی و تولید حرفه‌ای جواهرات"
-                    : "Aurel Jewelry Design Studio - Professional Jewelry Design, 3D Modeling & Production"}
-            </h1>
+            {/* H1 واحد صفحه در هیرو (LuxuryHero) رندر می‌شود */}
 
             {uniqueSections.map((section: any) => (
                 <HomepageSectionRenderer

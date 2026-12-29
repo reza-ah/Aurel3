@@ -8,12 +8,15 @@ import AmbientLights from "@/components/ambient-lights";
 import { getDictionary } from "@/lib/utils/get-dictionary";
 import "../globals.css";
 
+// preload:false for both fonts — next/font preload is static per definition
+// and cannot vary by locale; preloading both wasted bandwidth on every page.
+// display:"swap" still renders text immediately with the fallback.
 const montserrat = Montserrat({
     subsets: ['latin'],
     variable: "--font-montserrat",
     display: "swap",
     weight: ["300", "400", "500", "600", "700"],
-    preload: true,
+    preload: false,
     fallback: ["system-ui", "sans-serif"],
 });
 
@@ -22,7 +25,7 @@ const vazirmatn = Vazirmatn({
     variable: "--font-vazir",
     display: "swap",
     weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-    preload: true,
+    preload: false,
     fallback: ["system-ui", "sans-serif"],
 });
 
@@ -45,11 +48,12 @@ export async function generateMetadata({
 
     return {
         metadataBase: new URL(baseUrl),
+        // No title template: pages already include the studio suffix,
+        // a template produced "... | Aurel Jewelry Design Studio | Aurel Studio".
         title: {
             absolute: isFa
                 ? "استودیو طراحی جواهرات آرل | طراحی و ساخت جواهر"
                 : "Aurel Jewelry Design Studio | Custom Jewelry Design & Manufacturing",
-            template: isFa ? "%s | استودیو آرل" : "%s | Aurel Studio",
         },
 
 
@@ -143,7 +147,6 @@ export default async function LocaleLayout({
                 <link rel="icon" href="/icon.svg" type="image/svg+xml" />
                 <link rel="apple-touch-icon" href="/icon.ico" />
                 <link rel="manifest" href="/manifest.json" />
-                <link rel="preload" as="image" href="/images/jewel-2.jpg" fetchPriority="high" />
             </head>
             <body
                 className={`

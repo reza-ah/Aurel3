@@ -55,6 +55,8 @@ export default function AtelierDashboardLoginPage() {
     };
 
     return (
+        <>
+        <meta name="robots" content="noindex, nofollow" />
         <main
             dir={isFa ? "rtl" : "ltr"}
             className="min-h-screen bg-black text-white flex items-center justify-center px-6"
@@ -113,5 +115,6 @@ export default function AtelierDashboardLoginPage() {
                 </form>
             </div>
         </main>
+        </>
     );
 }

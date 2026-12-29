@@ -113,7 +113,7 @@ export function ContactForm({ locale }: Props) {
         <form
             onSubmit={handleSubmit(onSubmit)}
             autoComplete="on"
-            className="w-full max-w-4xl mx-auto flex flex-col gap-5 text-right"
+            className="w-full max-w-4xl mx-auto flex flex-col gap-5 text-start"
         >
             {/* Honeypot */}
             <input type="hidden" {...register("honeypot")} />

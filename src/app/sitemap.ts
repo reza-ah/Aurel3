@@ -10,25 +10,41 @@ function safeDate(dateString: string | null | undefined): Date {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://www.aureldesign.ir';
 
-    // ✅ صفحات استاتیک
-    const staticPages = [
-        { url: `${baseUrl}/en`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 1 },
-        { url: `${baseUrl}/fa`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 1 },
-        { url: `${baseUrl}/en/custom-order`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.9 },
-        { url: `${baseUrl}/fa/custom-order`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.9 },
-        { url: `${baseUrl}/en/portfolio`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.8 },
-        { url: `${baseUrl}/fa/portfolio`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.8 },
-        { url: `${baseUrl}/en/journal`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
-        { url: `${baseUrl}/fa/journal`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
-        { url: `${baseUrl}/en/pricing`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 },
-        { url: `${baseUrl}/fa/pricing`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 },
-        { url: `${baseUrl}/en/contact`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 },
-        { url: `${baseUrl}/fa/contact`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 },
-        { url: `${baseUrl}/en/faq`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
-        { url: `${baseUrl}/fa/faq`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
-        { url: `${baseUrl}/en/about`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.4 },
-        { url: `${baseUrl}/fa/about`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.4 },
+    // ✅ صفحات استاتیک — با alternates زبانی و lastModified ثابت
+    // (new Date() در هر درخواست یعنی «همین حالا» و گوگل نادیده‌اش می‌گیرد؛
+    //  هنگام تغییر واقعی محتوای صفحات استاتیک این تاریخ را به‌روز کنید)
+    const STATIC_LAST_MODIFIED = new Date("2026-12-29");
+    const staticRoutes: Array<{
+        path: string;
+        changeFrequency: "weekly" | "monthly" | "yearly";
+        priority: number;
+    }> = [
+        { path: "", changeFrequency: "weekly", priority: 1 },
+        { path: "/custom-order", changeFrequency: "monthly", priority: 0.9 },
+        { path: "/portfolio", changeFrequency: "monthly", priority: 0.8 },
+        { path: "/journal", changeFrequency: "weekly", priority: 0.8 },
+        { path: "/pricing", changeFrequency: "monthly", priority: 0.7 },
+        { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
+        { path: "/faq", changeFrequency: "monthly", priority: 0.5 },
+        { path: "/about", changeFrequency: "yearly", priority: 0.4 },
     ];
+
+    const staticPages: MetadataRoute.Sitemap = staticRoutes.flatMap(
+        ({ path, changeFrequency, priority }) => {
+            const languages = {
+                fa: `${baseUrl}/fa${path}`,
+                en: `${baseUrl}/en${path}`,
+                "x-default": `${baseUrl}/en${path}`,
+            };
+            return (["en", "fa"] as const).map((locale) => ({
+                url: `${baseUrl}/${locale}${path}`,
+                lastModified: STATIC_LAST_MODIFIED,
+                changeFrequency,
+                priority,
+                alternates: { languages },
+            }));
+        }
+    );
 
     // ✅ اصلاح: try-catch برای جلوگیری از crash در build
     let portfolioPages: MetadataRoute.Sitemap = [];
@@ -39,20 +55,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             `*[_type == "portfolio" && status == "published"] { _id, slug, date_created }`
         );
 
-        portfolioPages = portfolioItems.flatMap((item: any) => [
-            {
-                url: `${baseUrl}/en/portfolio/${item.slug?.current || item._id}`,
+        portfolioPages = portfolioItems.flatMap((item: any) => {
+            const slug = item.slug?.current || item._id;
+            const languages = {
+                fa: `${baseUrl}/fa/portfolio/${slug}`,
+                en: `${baseUrl}/en/portfolio/${slug}`,
+                "x-default": `${baseUrl}/en/portfolio/${slug}`,
+            };
+            return (["en", "fa"] as const).map((locale) => ({
+                url: `${baseUrl}/${locale}/portfolio/${slug}`,
                 lastModified: safeDate(item.date_created),
                 changeFrequency: "monthly" as const,
                 priority: 0.6,
-            },
-            {
-                url: `${baseUrl}/fa/portfolio/${item.slug?.current || item._id}`,
-                lastModified: safeDate(item.date_created),
-                changeFrequency: "monthly" as const,
-                priority: 0.6,
-            },
-        ]);
+                alternates: { languages },
+            }));
+        });
     } catch (error) {
         console.warn('⚠️ Could not fetch portfolio items for sitemap:', error);
     }
