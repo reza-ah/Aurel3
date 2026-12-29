@@ -359,8 +359,46 @@ export default async function CustomOrderPage({ params }: { params: Promise<{ lo
     };
     const waLink = `https://wa.me/989122987123?text=${encodeURIComponent(content.waText)}`;
 
+    // ✅ داده ساخت‌یافته برای گوگل: خدمت + پرسش‌های پرتکرار همین صفحه
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": isFa ? "طراحی و ساخت جواهرات سفارشی" : "Custom Jewelry Design and Manufacturing",
+                "serviceType": isFa ? "طراحی و ساخت جواهرات سفارشی" : "Custom jewelry design and manufacturing",
+                "url": `${BASE_URL}/${locale}/custom-order`,
+                "provider": {
+                    "@type": "LocalBusiness",
+                    "name": "Aurel Jewelry Design Studio",
+                    "url": BASE_URL,
+                    "telephone": "+98 912 298 7123",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "Golshan Passage, Chaharrahe Istanbul",
+                        "addressLocality": "Tehran",
+                        "addressCountry": "IR",
+                    },
+                },
+                "areaServed": "IR",
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": customFaqs.map((faq) => ({
+                    "@type": "Question",
+                    "name": faq.q,
+                    "acceptedAnswer": { "@type": "Answer", "text": faq.a },
+                })),
+            },
+        ],
+    };
+
     return (
         <div dir={isFa ? "rtl" : "ltr"} className="relative z-10 w-full">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
 
             {/* ✅ 1. Hero Section */}
             <section className="flex min-h-[70vh] items-center justify-center px-6 py-20">
