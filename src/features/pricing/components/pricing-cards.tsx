@@ -37,6 +37,27 @@ export default function PricingCards({ locale, categories, items }: Props) {
         });
     });
 
+    // عکس‌های محلی کارت‌ها (public/images/pricing)؛ بر اساس عنوان فارسی کارت انتخاب می‌شوند
+    // تا بدون دست‌کاری پنل، با جایگزینی فایل هم‌نام در سورس عوض شوند.
+    const localImages: Record<string, string> = {
+        "سطح ۱ پایه": "/images/pricing/level-1-basic.webp",
+        "سطح ۲ استاندارد": "/images/pricing/level-2-standard.webp",
+        "سطح ۳ حرفه‌ای": "/images/pricing/level-3-professional.webp",
+        "سطح ۴ پیشرفته": "/images/pricing/level-4-advanced.webp",
+        "طراحی اختصاصی جواهرات": "/images/pricing/custom-design.webp",
+        "طراحی کالکشن برند": "/images/pricing/brand-collection.webp",
+        "ریخته‌گری نقره": "/images/pricing/silver-casting.webp",
+        "ریختهگری نقره": "/images/pricing/silver-casting.webp",
+        "Gold casting": "/images/pricing/gold-casting.webp",
+        "ریخته‌گری طلا": "/images/pricing/gold-casting.webp",
+        "پرینت سه‌بعدی رزین": "/images/pricing/resin-print.webp",
+        "پرینت سه‌بعدی با موم (Projet)": "/images/pricing/wax-print.webp",
+        "اصلاح فایل طراحی شده": "/images/pricing/file-repair.webp",
+        "بهبود و آماده‌سازی مدل‌های طراحی شده": "/images/pricing/model-improvement.webp",
+    };
+    const localImageFor = (item: any) =>
+        localImages[item.title_fa?.trim()] || localImages[item.title_en?.trim()];
+
     const filteredItems = activeCategory
         ? localizedItems.filter((item: any) => {
             const catId =
@@ -74,13 +95,13 @@ export default function PricingCards({ locale, categories, items }: Props) {
             </div>
 
             {/* گرید کارت‌ها */}
-            <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-2">
+            <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredItems.map((item: any) => (
                     <div
                         key={item._id}
-                        className="flex flex-col overflow-hidden rounded-[32px] border border-white/10 bg-[#070707]/85 shadow-[0_24px_90px_-40px_rgba(0,0,0,0.8)] transition-all duration-500 hover:-translate-y-2 hover:border-[#d4af37]/30 hover:bg-white/[0.08]"
+                        className="group flex flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#070707]/85 shadow-[0_24px_90px_-40px_rgba(0,0,0,0.8)] transition-all duration-500 hover:-translate-y-2 hover:border-[#d4af37]/30 hover:bg-white/[0.08]"
                     >
-                        {item.img && (() => {
+                        {(item.img || localImageFor(item)) && (() => {
                             // ✅ alt هوشمند با fallback چندلایه
                             const rawAlt = isFa ? item.title_fa : item.title_en;
                             const altText = rawAlt?.trim()
@@ -90,9 +111,9 @@ export default function PricingCards({ locale, categories, items }: Props) {
                             return (
                                 <div className="relative overflow-hidden">
                                     <img
-                                        src={getAssetUrl(item.img) || "/placeholder.jpg"}
+                                        src={localImageFor(item) || getAssetUrl(item.img) || "/placeholder.jpg"}
                                         alt={altText}
-                                        className="h-56 w-full object-cover"
+                                        className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                                         loading="lazy"
                                         decoding="async"
                                     />
@@ -101,7 +122,7 @@ export default function PricingCards({ locale, categories, items }: Props) {
                             );
                         })()}
 
-                        <div className="flex flex-1 flex-col gap-4 p-8">
+                        <div className="flex flex-1 flex-col gap-3 p-6">
                             <h3 className="text-xl font-semibold tracking-tight text-white md:text-2xl">
                                 {isFa ? item.title_fa : item.title_en}
                             </h3>

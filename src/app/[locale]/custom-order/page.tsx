@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import TestimonialsSlider from "@/components/testimonials-slider";
 import {
     FaWhatsapp, FaCheckCircle, FaShieldAlt, FaTruck,
     FaPenNib, FaGem, FaMapMarkerAlt, FaAward, FaUsers,
@@ -61,11 +62,57 @@ export default async function CustomOrderPage({ params }: { params: Promise<{ lo
 
     // ✅ مسیر اسکرین‌شات‌های واتساپ (فایل‌ها را در public/images/testimonials قرار دهید)
     // اگر تعداد بیشتری/کمتری دارید، این آرایه را کم و زیاد کنید
-    const testimonialImages = [
-        "/images/testimonials/1.jpg",
-        "/images/testimonials/2.jpg",
-        "/images/testimonials/3.jpg",
-        "/images/testimonials/4.jpg",
+    // نظر مشتریان: متن واقعی پیام‌ها (برای خوانایی و گوگل) + اسکرین‌شات پیام اصلی
+    const testimonials = isFa ? [
+        {
+            quote: "سلام، عالی شد حلقه‌ها، دمت گرم. آره عالی، فقط حلقه خودم یه کم دستمو اذیت می‌کنه، یه کم باید بزرگ بشه.",
+            label: "رضایت مشتری از ساخت حلقه سفارشی",
+            image: "/images/testimonials/1.jpg",
+            imageAlt: "اسکرین‌شات پیام رضایت مشتری از ساخت حلقه سفارشی در استودیو آرل",
+        },
+        {
+            quote: "خواستم تشکر کنم؛ انگشتر مامانم رو بهش دادم، خیلی خوشش اومد.",
+            label: "رضایت مشتری از ساخت انگشتر طلا سفارشی",
+            image: "/images/testimonials/2.jpg",
+            imageAlt: "اسکرین‌شات پیام رضایت مشتری از ساخت انگشتر طلا سفارشی در استودیو آرل",
+        },
+        {
+            quote: "انگشترم همین امروز صبح به دستم رسید. ممنونم، خیلی خوب شده. درسته خیلی اذیتتون کردم، ولی انقدر خوب شده که حتماً آویزش رو هم تا آخر این ماه بهتون سفارش می‌دم. متشکرم.",
+            label: "رضایت مشتری از ساخت انگشتر سفارشی",
+            image: "/images/testimonials/3.jpg",
+            imageAlt: "اسکرین‌شات پیام رضایت مشتری از ساخت انگشتر سفارشی در استودیو آرل",
+        },
+        {
+            quote: "ممنونم، خیلی خوب شده بود کارم. بله مرسی؛ البته اگه انقدر وقت نمی‌ذاشتین، اینجوری خوب درنمیومد.",
+            label: "رضایت مشتری از سفارش ساخت جواهر",
+            image: "/images/testimonials/4.jpg",
+            imageAlt: "اسکرین‌شات پیام رضایت مشتری از سفارش ساخت جواهر در استودیو آرل",
+        },
+    ] : [
+        {
+            quote: "The rings turned out great, thank you. Yes, perfect — mine just needs to be made slightly bigger.",
+            label: "Client review — custom-made rings",
+            image: "/images/testimonials/1.jpg",
+            imageAlt: "Screenshot of a client review for custom-made rings at Aurel Design Studio",
+        },
+        {
+            quote: "I wanted to say thank you; I gave my mother her ring and she loved it.",
+            label: "Client review — custom gold ring",
+            image: "/images/testimonials/2.jpg",
+            imageAlt: "Screenshot of a client review for a custom gold ring at Aurel Design Studio",
+        },
+        {
+            quote: "My ring arrived this morning. Thank you, it turned out beautifully. I know I was demanding, but it is so good that I will definitely order its pendant from you by the end of the month.",
+            label: "Client review — custom ring",
+            image: "/images/testimonials/3.jpg",
+            imageAlt: "Screenshot of a client review for a custom ring at Aurel Design Studio",
+        },
+        {
+            quote: "Thank you, my piece turned out really well. If you had not put in so much time, it would not have come out this good.",
+            label: "Client review — custom jewelry order",
+            image: "/images/testimonials/4.jpg",
+            imageAlt: "Screenshot of a client review for a custom jewelry order at Aurel Design Studio",
+        },
     ];
 
     // ✅ سوالات متداول اختصاصی این صفحه (۱۳ سوال)
@@ -255,7 +302,7 @@ export default async function CustomOrderPage({ params }: { params: Promise<{ lo
 
         testimonialsTitle: "تجربه مشتریان",
         testimonialsSubtitle:
-            "بخشی از پیام‌ها و بازخورد مشتریانی که به AUREL اعتماد کرده‌اند.",
+            "بخشی از پیام‌ها و بازخورد مشتریانی که به AUREL اعتماد کرده‌اند؛ متن هر پیام را بخوانید و در صورت تمایل، پیام اصلی را ببینید.",
 
         pricingTitle: "تعرفه شفاف، بدون هزینه پنهان",
 
@@ -334,7 +381,7 @@ export default async function CustomOrderPage({ params }: { params: Promise<{ lo
         renderLabel2: "Final Manufactured Product",
 
         testimonialsTitle: "What Our Clients Say",
-        testimonialsSubtitle: "Real screenshots from clients who trusted us",
+        testimonialsSubtitle: "Real messages from clients who trusted us — read each review and view the original message if you wish.",
 
         pricingTitle: "Transparent Pricing, No Hidden Costs",
         pricing: [
@@ -665,21 +712,7 @@ export default async function CustomOrderPage({ params }: { params: Promise<{ lo
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
-                        {testimonialImages.map((src, index) => (
-                            <div
-                                key={index}
-                                className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0b141a] shadow-lg shadow-black/40 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF37]/40 hover:shadow-[0_16px_45px_rgba(212,175,55,0.14)]"
-                            >
-                                <img
-                                    src={src}
-                                    alt={isFa ? `اسکرین‌شات پیام مشتری ${index + 1}` : `Client message screenshot ${index + 1}`}
-                                    loading="lazy"
-                                    className="block w-full h-auto bg-[#0b141a] transition-transform duration-700 group-hover:scale-[1.04]"
-                                />
-                            </div>
-                        ))}
-                    </div>
+                    <TestimonialsSlider items={testimonials} isFa={isFa} />
                 </div>
             </section>
 
