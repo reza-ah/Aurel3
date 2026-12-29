@@ -15,9 +15,16 @@ export default function PricingCards({ locale, categories, items }: Props) {
     const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
     // ✅ فقط آیتم‌هایی که در زبان فعلی عنوان دارند (جلوگیری از کارت‌های خالی)
-    const localizedItems = items.filter((item: any) =>
-        (isFa ? item.title_fa : item.title_en)?.trim()
-    );
+    // در نسخه انگلیسی، آیتم‌هایی که عنوانشان هنوز فارسی است (مثل ریخته‌گری)
+    // نمایش داده نمی‌شوند؛ این خدمات فقط برای مشتری فارسی‌زبان هستند.
+    const hasPersianScript = (value?: string) =>
+        typeof value === "string" && /[\u0600-\u06FF]/.test(value);
+    const localizedItems = items.filter((item: any) => {
+        const title = isFa ? item.title_fa : item.title_en;
+        if (!title?.trim()) return false;
+        if (!isFa && hasPersianScript(title)) return false;
+        return true;
+    });
 
     // ✅ فقط دسته‌هایی که در زبان فعلی عنوان دارند و حداقل یک آیتم محلی‌شده
     const visibleCategories = categories.filter((category: any) => {
