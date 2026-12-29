@@ -44,13 +44,15 @@ export default function TestimonialsSlider({ items, isFa }: Props) {
         >
             <div className="relative overflow-hidden">
                 <div
+                    dir="ltr"
                     className="flex transition-transform duration-700 ease-out"
                     style={{
-                        transform: `translateX(${isFa ? index * 100 : -index * 100}%)`,
+                        transform: `translateX(${-index * 100}%)`,
                     }}
                 >
                     {items.map((item, i) => (
                         <figure
+                            dir={isFa ? "rtl" : "ltr"}
                             key={i}
                             className="w-full shrink-0 px-1"
                             aria-hidden={i !== index}
@@ -86,7 +88,16 @@ export default function TestimonialsSlider({ items, isFa }: Props) {
                 </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-center gap-2">
+            <div className="mt-6 flex items-center justify-center gap-4">
+                <button
+                    type="button"
+                    aria-label={isFa ? "نظر قبلی" : "Previous testimonial"}
+                    onClick={() => go(index - 1)}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37]/40 text-[#D4AF37] transition-all hover:bg-[#D4AF37] hover:text-black"
+                >
+                    {isFa ? "›" : "‹"}
+                </button>
+                <div className="flex items-center gap-2">
                 {items.map((_, i) => (
                     <button
                         key={i}
@@ -98,6 +109,15 @@ export default function TestimonialsSlider({ items, isFa }: Props) {
                         }`}
                     />
                 ))}
+                </div>
+                <button
+                    type="button"
+                    aria-label={isFa ? "نظر بعدی" : "Next testimonial"}
+                    onClick={() => go(index + 1)}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37]/40 text-[#D4AF37] transition-all hover:bg-[#D4AF37] hover:text-black"
+                >
+                    {isFa ? "‹" : "›"}
+                </button>
             </div>
         </div>
     );
