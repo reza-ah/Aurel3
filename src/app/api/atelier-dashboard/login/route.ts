@@ -1,14 +1,34 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createAdminToken, createRefreshToken } from "@/lib/auth/verify-session";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import bcrypt from "bcryptjs";
 
-// ⚠️ TODO: Rate limiter با new Map در Vercel Serverless کار نمی‌کند
-// برای production، از Upstash Redis یا Vercel KV استفاده شود
-// const loginAttempts = new Map<string, { count: number; blockedUntil?: number }>();
-
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
     try {
+        // Max 5 attempts per 15 minutes per IP (shared via Upstash when
+        // configured; in-memory fallback otherwise).
+        const limit = await checkRateLimit(
+            `login:${getClientIp(request)}`,
+            5,
+            15 * 60
+        );
+        if (!limit.allowed) {
+            return NextResponse.json(
+                { success: false, message: "Too many attempts. Try again later." },
+                {
+                    status: 429,
+                    headers: { "Retry-After": String(limit.retryAfterSeconds) },
+                }
+            );
+        }
+
         const { password } = await request.json();
+        if (typeof password !== "string" || password.length === 0 || password.length > 200) {
+            return NextResponse.json(
+                { success: false, message: "Invalid request" },
+                { status: 400 }
+            );
+        }
         const adminPasswordHash = process.env.ADMIN_PASSWORD_HASH;
 
         if (!adminPasswordHash) {

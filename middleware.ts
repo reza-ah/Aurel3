@@ -51,9 +51,10 @@ export async function middleware(request: NextRequest) {
         (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
     );
 
-    // ✅ 4. If has locale, only check non-www
+    // ✅ 4. If has locale, only check non-www (production domain only,
+    // so localhost and Vercel preview deployments keep working)
     if (pathnameHasLocale) {
-        if (!hostname.startsWith("www.")) {
+        if (hostname === "aureldesign.ir") {
             const url = request.nextUrl.clone();
             url.hostname = `www.${hostname}`;
             return NextResponse.redirect(url, 301);
@@ -65,13 +66,16 @@ export async function middleware(request: NextRequest) {
     const country = getGeoCountry(request);
     const detectedLocale = FA_LOCALE_COUNTRIES.includes(country) ? "fa" : "en";
     const cookieLocale = request.cookies.get("detected_locale")?.value;
-    const finalLocale = cookieLocale || detectedLocale;
+    const finalLocale =
+        cookieLocale && locales.includes(cookieLocale) ? cookieLocale : detectedLocale;
 
     const url = request.nextUrl.clone();
-    url.hostname = hostname.startsWith("www.") ? hostname : `www.${hostname}`;
-    url.pathname = `/${finalLocale}`;
+    if (hostname === "aureldesign.ir") url.hostname = "www.aureldesign.ir";
+    // Preserve the requested path: /pricing -> /en/pricing (not just /en)
+    url.pathname = `/${finalLocale}${pathname === "/" ? "" : pathname}`;
 
-    const response = NextResponse.redirect(url, 301);
+    // 307 (not 301): geo/language detection must not be cached permanently
+    const response = NextResponse.redirect(url, 307);
 
     response.cookies.set("detected_locale", finalLocale, {
         maxAge: 60 * 60 * 24 * 30,

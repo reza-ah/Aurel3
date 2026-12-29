@@ -22,3 +22,11 @@ export async function requireAdminAuth(): Promise<NextResponse | null> {
 
     return null;
 }
+
+/** Non-blocking variant for endpoints shared by guests and the dashboard. */
+export async function isAdminAuthenticated(): Promise<boolean> {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("admin_auth")?.value;
+    if (!token) return false;
+    return Boolean(await verifyAdminToken(token));
+}

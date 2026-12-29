@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ShareButtons from "@/components/share-buttons";
 import { notFound } from "next/navigation";
+import { sanitizeHtml } from "@/lib/sanitize-html";
 
 
 type Params = {
@@ -204,7 +205,7 @@ export default async function JournalArticlePage({ params }: Props) {
             return { level, text, id, index: index + 1 };
         });
 
-    let processedContent = content;
+    let processedContent = sanitizeHtml(content);
 
     headings.forEach((h) => {
         const safeText = escapeRegex(h.text);

@@ -1,6 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { client, writeClient } from "@/lib/sanity";
 import { requireAdminAuth } from "@/lib/api-auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+
+const orderSchema = z.object({
+    full_name: z.string().trim().min(1).max(120),
+    email: z.string().trim().email().max(254),
+    phone: z.string().trim().max(40).optional().default(""),
+    details: z.string().trim().min(1).max(5000),
+    service: z.string().trim().max(300).optional().default(""),
+    jewelry_type: z.string().trim().max(120).optional().default(""),
+    // Sanity asset ids only, max 10 files
+    files: z
+        .array(z.string().regex(/^(image|file)-[A-Za-z0-9-]+$/))
+        .max(10)
+        .optional()
+        .default([]),
+    honeypot: z.string().optional(),
+    timeSpent: z.union([z.number(), z.string()]).optional(),
+});
 
 export async function GET() {
     const authError = await requireAdminAuth();
@@ -32,7 +51,29 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
     try {
-        const body = await request.json();
+        const limit = await checkRateLimit(
+            `order:${getClientIp(request)}`,
+            5,
+            60 * 60
+        );
+        if (!limit.allowed) {
+            return NextResponse.json(
+                { success: false, error: "Too many submissions. Try again later." },
+                {
+                    status: 429,
+                    headers: { "Retry-After": String(limit.retryAfterSeconds) },
+                }
+            );
+        }
+
+        const parsed = orderSchema.safeParse(await request.json());
+        if (!parsed.success) {
+            return NextResponse.json(
+                { success: false, error: "Invalid submission" },
+                { status: 400 }
+            );
+        }
+        const body = parsed.data;
 
         // ❌ حذف: console.log اطلاعات مشتری
 
@@ -55,63 +96,18 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        if (!body.full_name || !body.email || !body.details) {
-            console.error("Missing required fields in order submission");
-            return NextResponse.json(
-                {
-                    success: false,
-                    error: "Missing required fields",
-                    missing: {
-                        full_name: !body.full_name,
-                        email: !body.email,
-                        details: !body.details,
-                    }
-                },
-                { status: 400 }
-            );
-        }
 
         const tracking_code = `AUR-${Date.now().toString(36).toUpperCase()}`;
 
-        const filesArray = Array.isArray(body.files)
-            ? body.files.map((file: any, index: number) => {
-                if (typeof file === 'string') {
-                    return {
-                        _key: `file-${Date.now()}-${index}`,
-                        _type: 'file',
-                        asset: {
-                            _type: 'reference',
-                            _ref: file,
-                        },
-                    };
-                }
-
-                if (file._ref) {
-                    return {
-                        _key: file._key || `file-${Date.now()}-${index}`,
-                        _type: 'file',
-                        asset: {
-                            _type: 'reference',
-                            _ref: file._ref,
-                        },
-                    };
-                }
-
-                if (file.asset) {
-                    return {
-                        _key: file._key || `file-${Date.now()}-${index}`,
-                        _type: 'file',
-                        asset: file.asset,
-                    };
-                }
-
-                return null;
-            }).filter(Boolean)
-            : [];
+        const filesArray = body.files.map((ref, index) => ({
+            _key: `file-${Date.now()}-${index}`,
+            _type: "file",
+            asset: { _type: "reference", _ref: ref },
+        }));
 
         // ❌ حذف: console.log files array
 
-        const order = await writeClient.create({
+        await writeClient.create({
             _type: "order",
             name: body.full_name,
             email: body.email,
@@ -127,15 +123,11 @@ export async function POST(request: NextRequest) {
 
         // ❌ حذف: console.log order created
 
-        return NextResponse.json({
-            success: true,
-            data: order,
-            tracking_code,
-        });
+        return NextResponse.json({ success: true, tracking_code });
     } catch (error) {
         console.error("Create order error:", error);
         return NextResponse.json(
-            { success: false, error: "Failed to create order", details: String(error) },
+            { success: false, error: "Failed to create order" },
             { status: 500 }
         );
     }
